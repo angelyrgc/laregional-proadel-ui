@@ -1,0 +1,62 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>Nuevo Producto</h1>
+
+ 
+    <mat-form-field>
+        <mat-label class="lbl-form">CÓDIGO <span class="obligatoryfield">*</span></mat-label>
+        <input matInput [(ngModel)]="codigo">
+    </mat-form-field>
+ 
+    <mat-form-field>
+        <mat-label class="lbl-form">DESCRIPCIÓN</mat-label>
+        <input matInput [(ngModel)]="descripcion">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label class="lbl-form">UNIDAD</mat-label>
+        <input matInput [(ngModel)]="unidad">
+    </mat-form-field>
+ 
+
+ 
+    
+<mat-form-field>
+        <mat-label class="lbl-form">PRECIO</mat-label>
+        <input matInput [(ngModel)]="precio">
+    </mat-form-field>
+ 
+
+
+    <mat-form-field>
+            <mat-label>Precio Carga</mat-label>
+            <input matInput [(ngModel)]="precioCarga">
+        </mat-form-field>
+     
+
+
+
+     
+    
+        <mat-form-field>
+                <mat-label>Precio Descarga</mat-label>
+                <input matInput [(ngModel)]="precioDescarga">
+            </mat-form-field>
+         
+
+         
+    
+            <mat-form-field>
+                    <mat-label>Precio Carga y Descarga</mat-label>
+                    <input matInput [(ngModel)]="precioCargaDescarga">
+                </mat-form-field>
+             
+   
+
+        <p class="obligatoryfield">* Campos Obligatorios</p>
+    <div mat-dialog-actions>
+
+    <button mat-raised-button color="primary" (click)="addProducto()">Guardar</button>
+    <button mat-raised-button (click)="close()">Cancelar</button>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<h1 mat-dialog-title>BUSCAR</h1>
+<div mat-dialog-content>
+    <mat-form-field>
+        <mat-label>FOLIO</mat-label>
+        <input matInput [(ngModel)]="folio">
+    </mat-form-field>
+</div>
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="search()">Buscar</button>
+    <button mat-raised-button (click)="close()">Cancelar</button>
+</div>

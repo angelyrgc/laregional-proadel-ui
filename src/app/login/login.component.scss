@@ -1,0 +1,54 @@
+.proadel-color {
+  background-image: radial-gradient(circle at 48.51% 55.57%, #fffffa 0, #f0f1f2 25%, #d3e1eb 50%, #b7d1e4 75%, #9cc1de 100%)!important;
+}
+.card {
+  border: white;
+  width: 500px;
+  padding: 40px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 5px 5px 15px gray;
+  margin-top:250px;
+  border-radius: 0px;
+}
+
+.logo-login {
+  width: 12rem;
+}
+
+.login-data {
+  font-size: 14px;
+  color: grey;
+}
+
+.login-inst {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.btn-login {
+  background-color: #336699;
+  color: white;
+  padding-left: 15px;
+  padding-right: 15px;
+  border-radius: 2px;
+  float: right;
+}
+
+#help {
+  background-color: #E7E6E6;
+  color: black;
+  margin-right: 10px;
+}
+
+#eye {
+
+  background-color: white;
+  border: none;
+  text-align: center;
+  padding-top: 12px;
+  color: black;
+}
+

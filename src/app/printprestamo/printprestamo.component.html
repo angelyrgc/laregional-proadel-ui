@@ -1,0 +1,66 @@
+<body>
+    <table class="company">
+        <tr class="company">
+            <td class="company" rowspan="5"><img src="./assets/images/pic.png" class="image" alt="Logo Graneros Guerra"></td>
+            <td class="company" style="text-align: center;"><h6><strong>GRANEROS GUERRA</strong></h6></td>
+        </tr>
+        <tr class="company" style="text-align: center;">
+            <td class="company"><h6>COMUNICACIONES # 330 PARQUE INDUSTRIAL ORIENTE</h6></td>
+        </tr>
+        <tr  class="company" style="text-align: center;">
+            <td class="company"><h6>CP. 27278 TORREÓN, COAHUILA</h6></td>
+        </tr>
+        <tr   class="company" style="text-align: center;">
+            <td class="company"><h6>TEL. (871)7330956</h6></td>
+        </tr>
+        <tr  class="company" style="text-align: center;">
+            <td class="company"><h6>CEL. (871) 7559816</h6></td>
+        </tr>
+
+    </table>
+
+
+    <table class="company" style="text-align: center;">
+        <tr>
+            <th><h6>FOLIO</h6></th>
+            <th><h6>{{folio}}</h6></th>
+            <th><h6>FECHA</h6></th>
+            <th><h6>{{fecha | date:'dd/MM/yy'}}</h6></th>
+        </tr>
+        <tr>
+            <th class="headers"><h6>RECIBÍ DE</h6></th>
+            <th colspan="3"><h6>{{cliente}}</h6></th>
+        </tr>
+        <tr>
+            <th><h6>LA CANTIDAD DE</h6></th>
+            <th colspan="3"><h6>{{montoLetra}}</h6></th>
+        </tr>
+        <tr>
+            <th><h6>POR CONCEPTO</h6></th>
+            <th colspan="3"><h6>{{concepto}}</h6></th>
+        </tr>
+        <tr>
+            <th><h6>PAGO EN</h6></th>
+            <th><h6>{{ formaPago}}</h6></th>
+            <th class="headers"><h6>RECIBIÓ</h6></th>
+            <th><h6>{{banco}}</h6></th>
+        </tr>
+        <tr>
+            <th><h6>ESTE ABONO $</h6></th>
+            <th colspan="3"><h6>{{ monto | currency}}</h6></th>
+        </tr>
+        <tr>
+            <th><h6>SALDO ACTUAL $</h6></th>
+            <th colspan="3"><h6>{{ saldo | currency}}</h6></th>
+            
+        </tr>
+        
+        <tr>
+            <th colspan="2" class="signature"><h6>FIRMA DEL PRESTATARIO</h6></th>
+            <th colspan="2" class="signature"><h6>FIRMA DE QUIÉN RECIBIÓ</h6></th>
+        </tr>
+
+
+
+    </table>
+</body>

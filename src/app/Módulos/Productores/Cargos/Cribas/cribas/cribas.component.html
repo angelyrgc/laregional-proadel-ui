@@ -1,0 +1,101 @@
+
+<app-loading *ngIf="isLoading"></app-loading>
+    <div class="form-area">
+        <h1 class="module-title">CRIBAS</h1>
+        <div class="btn-area">
+            <span>
+                <button class="note-btn" (click)="reload()">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    NUEVO
+                </button>
+            </span>
+            <button class="note-btn" (click)="lastFolio()">
+                <i class="fa-solid fa-floppy-disk"></i>
+                AFECTAR
+            </button>
+            <span>
+              <button class="note-btn"  [routerLink]="['/buscarcriba']">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                BUSCAR</button>
+            </span>
+           
+           
+            <span>
+                <button class="note-btn" [routerLink]="['/movimientoscribas']">
+                    <i class="fa-solid fa-table"></i>
+                    MOV. CRIBAS
+                </button>
+            </span>
+          <!--  <span>
+                <button class="note-btn last" [routerLink]="['/movimientosmaniobras']">
+                    <i class="fa-solid fa-table"></i>
+                    MOV. MANIOBRAS
+                </button>
+            </span>
+-->
+
+            
+        </div>
+        
+        <div class="client-area">
+            <br>
+        <div class="row">
+            <div class="column border header">FOLIO</div>
+            <div class="column border">{{folio}}</div>
+            <div class="column border header corte">
+                FECHA INICIAL
+            </div>
+            <div class="column border header">
+                FECHA FINAL
+            </div>
+        </div>
+        <div class="row">
+            <div class="column border header">FECHA</div>
+            <div class="column border">{{today | date: "dd/MM/yyyy"}}</div>
+            <div class="column border corte">
+                <input type="date" id="birthday" name="birthday" placeholder="dd-mm-yyyy" class="dateEdit" [(ngModel)]="fechaInicial" [max]="fechaMaxima">
+            </div>
+            <div class="column border">
+                <input type="date" id="birthday" name="birthday" placeholder="dd-mm-yyyy" class="dateEdit" [(ngModel)]="fechaFinal" [max]="fechaMaxima">
+            </div>
+        
+        </div>
+        <div class="row">
+            <div class="column border header"><strong>PRODUCTOR</strong></div>
+                <select class="dropdownlist column border" [(ngModel)]="proveedor">
+                    <option value="{{prov.codigo}}" *ngFor="let prov of proveedores">
+                        {{prov.codigo}}
+                    </option>
+                </select>
+                
+                    <button class="column border header corte calcular" (click)="filter()">Calcular entradas</button>
+                
+            </div>
+           
+           
+            
+        </div>
+
+</div>
+<br>
+
+
+    <!--TABLA DE REGISTRO DE INVENTARIO-->
+    <div class="row">
+    <div class="column border header">SACOS</div>
+    <div class="column border header">KGS POR SACO</div>
+    <div class="column border header">KGS TOTALES</div>
+    <div class="column border header">PRECIO</div>
+    <div class="column border header">IMPORTE</div>
+    </div>
+
+    <!--REGISTRO EN INVENTARIO-->
+    <div class="row">
+        <input type="text" class="column border" [(ngModel)]="sacos" value="{{sacos}}">
+        <input class="column border"  [(ngModel)]="cantidad" type="text">
+        <div class="column border" >{{sacos * cantidad | number}}</div>
+        <input type="text" class="column border" placeholder="$0.00" (input)="formatAmount($event, 'precioCompra')">
+        <div class="column border">{{precio * cantidad * sacos| currency}}</div>
+    </div>
+
+    <br>

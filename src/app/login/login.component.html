@@ -1,0 +1,43 @@
+<app-loading *ngIf="isLoading"></app-loading>
+
+<div id="proadel-color">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          
+            <img src="./assets/images/PROADEL LOGO PEQUEÑO.png" class="logo-login" alt="">
+        
+         
+         
+          <br>
+            <div>
+              <p class="login-inst">Iniciar sesión</p>
+                  <div class="mb-3">
+                    <label class="form-label login-data">Usuario</label>
+                    <input [(ngModel)]="usuario" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                  </div>
+                  
+                  <div class="mb-3">
+                    <label class="form-label login-data">Contraseña</label>
+                    <div class="input-group">
+                      <input [(ngModel)]="contrasena" [type]="mostrarContrasena ? 'text' : 'password'" class="form-control" id="exampleInputPassword1">
+                      <div class="input-group-append" (click)="mostrarContrasena = !mostrarContrasena">
+                        <span class="input-group-text" id="eye">
+                          <i class="fas" [ngClass]="mostrarContrasena ? 'fa-eye' : 'fa-eye-slash'"></i>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                 
+                  <button type="submit" class="btn btn-login"  (click)="login()">Ingresar</button>
+                  <button type="submit" class="btn btn-login" id="help"  (click)="ayuda()">Ayuda</button>
+                
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>

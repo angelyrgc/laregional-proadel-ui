@@ -1,0 +1,52 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>Datos de Ruta</h1>
+
+<h4>Chofer</h4>
+<mat-form-field appearance="fill">
+    <mat-label>Chofer</mat-label>
+    <mat-select [(ngModel)]="nombreChofer">
+      <mat-option *ngFor="let chofer of choferes" [value]="chofer.viewValue" >
+        {{chofer.viewValue}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <h4>Tipo de maniobra</h4>
+  <mat-form-field appearance="fill">
+    
+    <mat-label>Tipo de maniobra</mat-label>
+    <mat-select [(ngModel)]="tipoManiobra">
+      <mat-option *ngFor="let maniobra of maniobras" [value]="maniobra.nombre" >
+        {{maniobra.nombre}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <h4>No. de Bultos</h4>
+
+    <mat-form-field>
+        <mat-label>Ingresa el número de bultos</mat-label>
+        <input matInput [(ngModel)]="bultos">
+    </mat-form-field>
+
+    <h4>Destino</h4>
+    <mat-form-field>
+        <mat-select [(ngModel)]="codigo">
+            <mat-option  *ngFor="let cliente of clientes" [value]="cliente.destino">
+              {{cliente.destino}}
+            </mat-option>
+          </mat-select>
+
+    </mat-form-field>
+
+<p class="obligatoryfield" id="campo">* Campos Obligatorios</p>
+
+
+<div mat-dialog-actions>
+    <button mat-raised-button class="form-btn" (click)="addDestino()">GUARDAR</button>
+
+</div>
+</div>
+
+

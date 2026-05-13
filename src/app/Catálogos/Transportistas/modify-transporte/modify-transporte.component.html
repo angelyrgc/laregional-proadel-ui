@@ -1,0 +1,47 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>MODIFICAR TRANSPORTISTA</h1>
+
+
+    <mat-form-field>
+        <mat-select [(ngModel)]="codigo">
+            <mat-option  *ngFor="let cliente of clientes" [value]="cliente.codigo" (onSelectionChange)="getData()">
+              {{cliente.codigo}}
+            </mat-option>
+          </mat-select>
+
+    </mat-form-field>
+
+
+    
+    <mat-form-field>
+        <mat-label class="lbl-form">NOMBRE</mat-label>
+        <input matInput [(ngModel)]="nombre" value="{{nombre}}">
+    </mat-form-field>
+
+
+    
+    <mat-form-field>
+        <mat-label class="lbl-form">DIRECCIÓN</mat-label>
+        <input matInput [(ngModel)]="direccion">
+    </mat-form-field>
+
+
+    
+    <mat-form-field>
+        <mat-label class="lbl-form">TELÉFONO</mat-label>
+        <input matInput [(ngModel)]="telefono">
+    </mat-form-field>
+
+
+<p class="obligatoryfield" id="campo">* Campos Obligatorios</p>
+
+
+    
+
+<div mat-dialog-actions>
+    <button mat-raised-button class="form-btn" (click)="addCliente()">GUARDAR</button>
+    <button mat-raised-button class="cancel-btn" (click)="close()">CANCELAR</button>
+</div>
+</div>
+

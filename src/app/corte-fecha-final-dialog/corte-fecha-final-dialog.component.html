@@ -1,0 +1,23 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>FECHA DE CORTE</h1>
+
+<mat-dialog-content>TEMPORADA</mat-dialog-content>
+<mat-dialog-content>{{temporada}}{{fecha | date: 'MMM YYYY'}}</mat-dialog-content>
+
+<mat-form-field>
+    <mat-label>Escoge la fecha de corte</mat-label>
+    <input matInput [(ngModel)]="fecha" [min]="fechaInicial" [matDatepicker]="picker">
+    <mat-datepicker-toggle  matIconSuffix [for]="picker" ></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+    
+ 
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="updateTemporada(temporada)">CONFIRMAR</button>
+    <button mat-raised-button (click)="close()">CANCELAR</button>
+</div>
+</div>
+
+

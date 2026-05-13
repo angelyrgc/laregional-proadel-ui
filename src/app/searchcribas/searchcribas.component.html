@@ -1,0 +1,65 @@
+<app-loading *ngIf="isLoading"></app-loading>
+            
+    <div class="form-area">
+        <h1 class="module-title">BUSQUÉDA DE CRIBA</h1>
+        <div class="btn-area">
+            <span>
+                <button class="note-btn" [routerLink]="['/criba']">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    VOLVER
+                </button>
+            </span>
+            <button class="note-btn last" (click)="openDeleteDialog()">
+                <i class="fa-solid fa-floppy-disk"></i>
+                ELIMINAR
+            </button>
+        </div>
+        <br>
+        <div class="client-area">
+            <br>
+        <div class="row">
+            <div class="column border header">FOLIO</div>
+            <div class="column border">{{folio}}</div>
+        </div>
+        <div class="row">
+            <div class="column border header">FECHA</div>
+            <div class="column border">{{today}}</div>
+        </div>
+        <div class="row">
+            <div class="column border header"><strong>PRODUCTOR</strong></div>
+            <div class="column border">{{productor}}</div>
+           
+            
+        </div>
+        <div class="row">
+            <div class="column border header"><strong>ESTADO</strong></div>
+            <div class="column border">{{estado}}</div>
+           
+            
+        </div>
+
+</div>
+<br>
+
+
+    <!--TABLA DE REGISTRO DE INVENTARIO-->
+    <div class="row">
+    <div class="column border header">SACOS</div>
+    <div class="column border header">KGS POR SACO</div>
+    <div class="column border header">KGS TOTALES</div>
+    <div class="column border header">PRECIO</div>
+    <div class="column border header">IMPORTE</div>
+    </div>
+
+    <!--REGISTRO EN INVENTARIO-->
+    <div class="row">
+       <div class="column border">{{sacos}}</div>
+        <div class="column border">{{cantidad}}</div>
+        <div class="column border" >{{kgsTotales | number}}</div>
+        <div class="column border">{{precio | currency}}</div>
+        <div class="column border">{{importe | currency}}</div>
+    </div>
+
+    <br>
+
+

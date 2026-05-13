@@ -1,0 +1,66 @@
+body {
+  
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilos para el encabezado */
+header {
+  background-color: #f2f2f2;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Estilos para el logo */
+#logo {
+  width: 150px;
+  height: auto;
+}
+
+/* Estilos para el botón de soporte */
+#support-button {
+  background-color: #336699;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+#support-button:hover {
+  background-color: #336699;
+}
+
+/* Estilos para el contenedor de secciones */
+#content {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 40px;
+}
+
+/* Estilos para las secciones */
+section {
+  padding: 20px;
+  background-color: #f9f9f9;
+  margin: 10px;
+  flex: 0 0 auto;
+ max-width: 350px;
+}
+
+/* Estilos para los títulos de sección */
+h2 {
+  color: #333;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* Estilos para el contenido de sección */
+p {
+  color: #666;
+  font-size: 13px;
+}

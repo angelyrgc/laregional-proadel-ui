@@ -1,0 +1,25 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>MODIFICAR GASTO</h1>
+
+<mat-form-field appearance="fill">
+  
+    <mat-select [(ngModel)]="codigo">
+      <mat-option *ngFor="let gasto of gastos" [value]="gasto.codigo" (onSelectionChange)="getData()" >
+        {{gasto.codigo}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+    
+    <mat-form-field>
+        <mat-label>DESCRIPCIÓN</mat-label>
+        <input matInput [(ngModel)]="nombre">
+    </mat-form-field>
+
+<p class="obligatoryfield">* Campos Obligatorios</p>
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="addGasto()">GUARDAR</button>
+    <button mat-raised-button (click)="close()">CANCELAR</button>
+</div>
+</div>

@@ -1,0 +1,112 @@
+
+
+  .container-fluid {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+
+  app-nav-bar {
+    position: fixed;
+    width: 100%;
+    top: 0px;
+    height: 4rem;
+    z-index: 2;
+  }
+
+  main {
+    position: absolute;
+    width: 100%;
+    
+    z-index: 1;
+  }
+
+  app-side-bar {
+   position: absolute;
+    left: 0rem;
+    width: 75px;
+   height: calc(100vh - 4rem);
+    box-shadow: 0px 0px 0px rgba(0,0,0,0.5);
+  
+    
+  }
+  
+  .header {
+    grid-area: header;
+    background: whitesmoke;
+  }
+  
+  .navigation {
+    grid-area: nav;
+    background: lightblue;
+    justify-content: center;
+  }
+  
+
+  @media print {
+    
+    main {
+      position: absolute;
+      width: 100%;
+      top: 0px!important;
+      z-index: 1;
+    }
+
+   html, body {
+    border: 1px solid white;
+    height: 50%!important;
+            
+    }
+
+    @page {
+      margin-top: 0px;
+      height: 95%;
+
+
+    }
+
+    @page :blank {
+     display: none!important;
+    }
+
+
+    p-3 {
+      display: none;
+     
+    }
+    
+    .display-area {
+      margin-left: 0px !important;
+      width: 100% !important;
+      
+      
+
+    }
+
+    app-nav-bar {
+    
+      display: none!important;
+    }
+
+    app-side-bar {
+      display: none!important;
+    }
+    
+
+  }
+
+    
+
+
+  .display-area {
+    
+    margin-left: 350px;
+    width: calc(100% - 350px);
+    height: 100%;
+
+  }
+
+.login-page {
+  background: radial-gradient(circle, rgba(152 ,180,205,1) 0%, rgba(81,117,148,8) 100%);
+}
+

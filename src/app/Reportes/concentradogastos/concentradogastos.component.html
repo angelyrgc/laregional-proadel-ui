@@ -1,0 +1,62 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<h1 class="module-title">CONCENTRADO DE GASTOS</h1>
+<div>
+    
+    <span><button class="note-btn first" (click)="exportExcel()"><i class="fa-solid fa-file-excel"></i>EXPORTAR EXCEL</button></span>
+    <span><button class="note-btn" (click)="exportPDF()"><i class="fa-solid fa-file-pdf"></i>EXPORTAR PDF</button></span>
+</div>
+<br>
+<br>
+<table id="excel-table-export">
+<table>
+    <tbody>
+        <tr>
+
+            <th class="initial">FECHA INICIAL</th>
+            <th class="initial">FECHA FINAL</th>
+            <th class="initial" rowspan="2"><button class="btn-report" (click)="filters()">GENERAR REPORTE</button></th>
+        </tr>
+        <tr>
+            <td class="initial">
+                <input type="date" id="birthday" name="birthday" placeholder="dd-mm-yyyy" [(ngModel)]="fechaInicial">
+            </td>
+
+            <td class="initial">
+                <input type="date" id="birthday" name="birthday" placeholder="dd-mm-yyyy" [(ngModel)]="fechaFinal">
+            </td>
+        </tr>
+        
+
+    </tbody>
+</table>
+
+<br>
+<div id="scrollreportdate">
+<table id="excel-table">
+<tr>
+    <th class="sticky"> TIPODOC </th>
+    <th class="sticky"> FECHA </th>
+    <th class="sticky"> MONTO </th>
+    <th class="sticky"> CONCEPTO DIVERSO </th>
+    <th class="sticky"> RETIRADO DE </th>
+    <th class="sticky"> DESTINO </th>
+
+
+
+</tr>
+<tr *ngFor="let data of clienteReporte">
+        <td> {{data.tipoDoc}} </td>
+        <td> {{data.fecha}} </td>
+        <td> {{data.monto | currency}} </td>
+        <td> {{data.conceptoDiverso}} </td>
+        <td> {{data.retiradoDe}} </td>
+        <td> {{data.destino}} </td>
+
+</tr>
+
+</table>
+</div>
+</table>   
+
+
+

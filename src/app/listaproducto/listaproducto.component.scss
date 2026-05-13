@@ -1,0 +1,50 @@
+
+.column {
+  float: left;
+  width: 12%;
+  border-width: 1px;
+  border-color: black;
+  border-radius: 5px;
+  margin-left: 2px;
+  margin-bottom: 2px;
+  text-align: center;
+  font-size: 14px;
+  padding: 1.5px;
+}
+
+  /* Clear floats after the columns */
+  .row:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  table {
+    border-color: black;
+  }
+
+.dropdownlist {
+  padding: 0;
+
+}
+
+.concept {
+  width: 50%;
+}
+
+/*.table-form {
+  padding-left:3%;
+}*/
+
+.currency {
+  padding: 0 0 0 12px;
+}
+
+.precio {
+  width: 85%;
+  border: white;
+}
+
+.row {
+  margin: 0px;
+}

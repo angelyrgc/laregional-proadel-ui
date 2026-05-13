@@ -1,0 +1,39 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>NUEVO PRESTATARIO</h1>
+
+ 
+    <mat-form-field>
+        <mat-label>CÓDIGO <span class="obligatoryfield">*</span></mat-label>
+        <input matInput [(ngModel)]="codigo">
+    </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label>NOMBRE</mat-label>
+        <input matInput [(ngModel)]="nombre">
+    </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label>DIRECCIÓN</mat-label>
+        <input matInput [(ngModel)]="direccion">
+    </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label>TELÉFONO</mat-label>
+        <input matInput [(ngModel)]="telefono">
+    </mat-form-field>
+ 
+
+<p class="obligatoryfield">* Campos Obligatorios</p>
+
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="addPrestatario()">GUARDAR</button>
+    <button mat-raised-button (click)="close()">CANCELAR</button>
+</div>
+</div>

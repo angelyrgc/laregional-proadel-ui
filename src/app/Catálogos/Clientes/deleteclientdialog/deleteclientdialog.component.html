@@ -1,0 +1,19 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>ELIMINAR CLIENTE</h1>
+
+<mat-form-field appearance="fill">
+  
+  <mat-select [(ngModel)]="codigo">
+    <mat-option *ngFor="let cliente of clientes" [value]="cliente.codigo" >
+      {{cliente.codigo}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+    
+ 
+<div mat-dialog-actions>
+    <button mat-raised-button class="form-btn" (click)="deleteCliente()">ELIMINAR</button>
+    <button mat-raised-button (click)="close()">Cancelar</button>
+</div>
+</div>

@@ -1,0 +1,69 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>MODIFICAR INSUMO</h1>
+
+<mat-form-field appearance="fill">
+<mat-select [(ngModel)]="codigo">
+    <mat-option *ngFor="let producto of productos" [value]="producto.codigo" (onSelectionChange)="getData()" >
+      {{producto.codigo}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+    
+    <mat-form-field>
+        <mat-label>DESCRIPCIÓN</mat-label>
+        <input matInput [(ngModel)]="descripcion">
+    </mat-form-field>
+
+
+    
+    <mat-form-field>
+        <mat-label>UNIDAD</mat-label>
+        <input matInput [(ngModel)]="unidad">
+    </mat-form-field>
+
+
+
+<mat-form-field>
+        <mat-label>PRECIO</mat-label>
+        <input matInput [(ngModel)]="precio">
+    </mat-form-field>
+
+
+
+<!--<div mat-dialog-content>
+    
+    <mat-form-field>
+            <mat-label>Precio Carga</mat-label>
+            <input matInput [(ngModel)]="precioCarga">
+        </mat-form-field>
+    </div>
+
+
+
+    <div mat-dialog-content>
+    
+        <mat-form-field>
+                <mat-label>Precio Descarga</mat-label>
+                <input matInput [(ngModel)]="precioDescarga">
+            </mat-form-field>
+        </div>
+
+        <div mat-dialog-content>
+    
+            <mat-form-field>
+                    <mat-label>Precio Carga y Descarga</mat-label>
+                    <input matInput [(ngModel)]="precioCargaDescarga">
+                </mat-form-field>
+            </div>
+        -->
+        <p class="obligatoryfield">* Campos Obligatorios</p>
+    <div mat-dialog-actions>
+        
+
+    <button mat-raised-button color="primary" (click)="addProducto()">Guardar</button>
+    <button mat-raised-button (click)="close()">Cancelar</button>
+</div>
+</div>

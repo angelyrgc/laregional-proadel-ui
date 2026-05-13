@@ -1,0 +1,159 @@
+
+<h1 class="module-title">MOVIMIENTOS DE MANIOBRAS</h1>
+
+<button class="note-btn" (click)="exportExcel()">EXPORTAR</button>
+<br>
+<br>
+
+<div id="scroll">
+    <table mat-table [dataSource]="listaManiobras" class="">
+        <ng-container matColumnDef="tipoDoc">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                TIPODOC
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'tipoDoc')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.tipodoc}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="fecha">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                FECHA
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'fecha')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.fecha}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="folio">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                FOLIO
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'folio')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.folio}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cliente">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                CLIENTE
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'cliente')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.cliente}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="tipoDeNota">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+              TIPO DE NOTA
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'tipoDeNota')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.tipoDeNota}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="folioDeNota">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                FOLIO DE NOTA
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'folioDeNota')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.folioDeNota}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cantidad">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                CANTIDAD
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'cantidad')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.cantidad}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="codigo">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                CÓDIGO
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'codigo')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.codigo}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="concepto">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                CONCEPTO
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'concepto')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.concepto}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="chofer">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                CHOFER
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'chofer')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.chofer}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="maniobra">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                MANIOBRA
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'maniobra')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.maniobra}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="tarifa">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                TARIFA
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'tarifa')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.tarifa | currency}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="importe">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                IMPORTE
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'importe')" [ngClass]="{ 'selected': elementcredito.selected }">{{'$ '+ elementcredito.importe}}</td>
+        </ng-container>
+
+
+        <ng-container matColumnDef="bultos">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                BULTOS
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'bultos')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.bultos}}</td>
+        </ng-container>
+
+        
+        <ng-container matColumnDef="responsable">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                RESPONSABLE
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'responsable')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.responsable}}</td>
+        </ng-container>
+        
+        <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+                ESTADO
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'estado')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.estado}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="horaIn">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+           FECHA Y HORA DE INSERCIÓN
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'horaIn')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.insertionDate | date: 'dd/MM/yyyy, h:mm a'}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="horaMod">
+            <th mat-header-cell *matHeaderCellDef class="border data saldoheader sticky"> 
+               FECHA Y HORA DE CANCELACIÓN
+            </th>
+            <td mat-cell *matCellDef="let elementcredito" class="border data" 
+            (click)="seleccionarFila($event,'horaMod')" [ngClass]="{ 'selected': elementcredito.selected }">{{elementcredito.modifiedDate | date: 'dd/MM/yyyy, h:mm a' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnasManiobra" class="border data"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnasManiobra" class="border data"></tr>
+    </table>
+</div>

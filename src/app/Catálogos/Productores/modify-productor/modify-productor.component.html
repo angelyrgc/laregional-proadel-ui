@@ -1,0 +1,62 @@
+<app-loading *ngIf="isLoading"></app-loading>
+
+<div class="card">
+
+<h1 mat-dialog-title>MODIFICAR PRODUCTOR</h1>
+
+ 
+<mat-form-field appearance="fill">
+  
+    <mat-select [(ngModel)]="codigo">
+      <mat-option *ngFor="let cliente of clientes" [value]="cliente.codigo" (onSelectionChange)="getData()" >
+        {{cliente.codigo}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label class="lbl-form">NOMBRE</mat-label>
+        <input matInput [(ngModel)]="nombre">
+    </mat-form-field>
+ 
+    <mat-form-field>
+        <mat-label class="lbl-form">LOTE ACTUAL</mat-label>
+        <input matInput [(ngModel)]="loteActual" disabled="true">
+    </mat-form-field>
+
+
+    <mat-form-field>
+        <mat-label class="lbl-form" >LOTE</mat-label>
+        <mat-select [(ngModel)]="lote">
+            
+            <mat-option *ngFor="let producto of catalogoP" [value]="producto.codigo">
+                {{producto.codigo}}
+            </mat-option>
+        </mat-select>
+       
+    </mat-form-field>
+ 
+    <mat-form-field>
+        <mat-label class="lbl-form" >CONTADOR</mat-label>
+        <mat-select [(ngModel)]="contador">
+            <mat-option value="SIN CONTADOR">SIN CONTADOR</mat-option>
+            <mat-option *ngFor="let contador of catalogoCont" [value]="contador.nombre">
+                {{contador.nombre}}
+            </mat-option>
+        </mat-select>
+       
+    </mat-form-field>
+ 
+ 
+    
+   
+ 
+
+<p class="obligatoryfield">* Campos Obligatorios</p>
+<div mat-dialog-actions>
+    <button mat-raised-button class="form-btn" (click)="addCliente()">GUARDAR</button>
+    <button mat-raised-button class="cancel-btn" (click)="close()">CANCELAR</button>
+ 
+</div>

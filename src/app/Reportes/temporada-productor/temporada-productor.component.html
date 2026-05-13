@@ -1,0 +1,185 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<h1 class="module-title">RELACIÓN DE LOTE Y PRODUCTOR POR TEMPORADA</h1>
+<div>
+
+  <span><button class="note-btn first" (click)="nuevo()"><i class="fa-solid fa-new"></i>NUEVO</button></span>
+    <span><button class="note-btn" (click)="exportExcel()"><i class="fa-solid fa-file-excel"></i>EXPORTAR EXCEL</button></span>
+    <span><button class="note-btn" (click)="exportPDF()"><i class="fa-solid fa-file-pdf"></i>EXPORTAR PDF</button></span>
+</div>
+<br>
+
+<table>
+    <tbody>
+        <tr>
+            <th class="initial border" >PRODUCTOR</th>
+            <th class="initial border" >NOMBRE</th>
+            <th class="initial border" >TEMPORADA</th>
+            <th class="initial border" >LOTE</th>
+            <th  class="initial" rowspan="2"><button class="btn-report" (click)="filters()">GENERAR REPORTES</button></th>
+        </tr>
+        <tr>
+          <td class="initial border">
+            <select class="dropdownlist noborder" [(ngModel)]="codigo" (change)="getSaldos()">
+              <option *ngFor="let codigo of codigos" [value]="codigo.codigo">
+                {{codigo.codigo}}
+              </option>
+            </select>
+          </td>
+            <td class="initial border name" *ngFor="let codigo of name">
+                <div>{{codigo.nombre}}</div>
+
+               
+            </td>
+
+            <td class="initial border">
+              <select class="dropdownlist noborder" [(ngModel)]="year" (change)="getLotes()">
+                <option value="0"></option>
+                  <option value="{{codigo.temporada}}" *ngFor="let codigo of userData">
+                      {{codigo.temporada}}
+                  </option>
+              </select>
+          </td>
+
+          
+            <td class="initial border lote" *ngFor="let codigo of lastData">
+              <div>{{codigo.lote}}</div>
+
+             
+          </td>
+        </tr>
+        
+
+    </tbody>
+</table>
+
+<br>
+<table id="excel-table-export">
+<table id="excel-table" class="border">
+   
+<tr>
+    <th class="header" colspan="5">PRODUCTOR</th>
+    <th class="header" colspan="6">{{codigo}}</th>
+</tr>
+<tr>
+    <th class="header" colspan="5">TEMPORADA</th>
+    <th class="header" colspan="6">{{year}}</th>
+</tr>
+<tr>
+  <th class="header" colspan="5">FECHA INICIAL</th>
+  <th class="header" colspan="6">{{fechaInicial}}</th>
+</tr>
+<tr>
+  <th class="header" colspan="5">FECHA FINAL</th>
+  <th class="header" colspan="6">{{fechaFinal}}</th>
+</tr>
+
+<tr *ngIf="activeTab === 'tabla1'">
+  <th class="header" colspan="5">ENTRADAS</th>
+  <th class="header" *ngFor="let codigo of dataReport" colspan="6" >{{codigo.entradas | number}}</th>
+</tr>
+
+<tr *ngIf="activeTab === 'tabla1'">
+  <th class="header" colspan="5">SALIDAS</th>
+  <th class="header" *ngFor="let codigo of dataReport" colspan="6">{{codigo.salidas | number}}</th>
+</tr>
+
+<tr *ngIf="activeTab === 'tabla1'">
+  <th class="header" colspan="5">EXISTENCIAS</th>
+  <th class="header" *ngFor="let codigo of dataReport" colspan="6">{{codigo.existencias | number}}</th>
+</tr>
+
+
+<tr *ngIf="activeTab === 'tabla2'">
+  <th class="header" colspan="5">CARGOS</th>
+  <th class="header" *ngFor="let codigo of dataReport" colspan="6">{{codigo.entradas | currency}}</th>
+</tr>
+
+<tr *ngIf="activeTab === 'tabla2'">
+  <th class="header" colspan="5">ABONOS</th>
+  <th class="header" *ngFor="let codigo of dataReport" colspan="6">{{codigo.salidas | currency}}</th>
+</tr>
+
+<tr *ngIf="activeTab === 'tabla2'">
+  <th class="header" colspan="5">SALDO</th>
+  <th class="header" *ngFor="let codigo of dataReport" colspan="6">{{codigo.saldoActual | currency}}</th>
+</tr>
+
+
+
+
+</table>
+<br>
+
+
+<ul class="tabs">
+  <li class="tab" [ngClass]="{ 'selected': activeTab === 'tabla1' }" (click)="activeTab = 'tabla1'">LOTE</li>
+  <li class="tab" [ngClass]="{ 'selected': activeTab === 'tabla2' }" (click)="activeTab = 'tabla2'">PRODUCTOR</li>
+  </ul>
+  
+  <div class="tab-content">
+    <div *ngIf="activeTab === 'tabla1'">
+      <div id="scrollreport">
+        <table class="border">
+        <tr>
+            <th class="sticky"> TIPODOC </th>
+            <th class="sticky"> FECHA </th>
+            <th class="sticky"> FOLIO </th>
+            <th class="sticky"> CLIENTE/PROVEEDOR </th>
+            <th class="sticky"> CANTIDAD ENTRADA </th>
+            <th class="sticky retiros"> CANTIDAD SALIDA </th>
+            <th class="sticky"> PRECIO </th>
+            <th class="sticky"> EXISTENCIAS TOTALES </th>
+        
+        </tr>
+        <tr *ngFor="let data of productoReporte">
+                <td> {{data.tipoDoc}} </td>
+                <td> {{data.fecha}} </td>
+                <td> {{data.folio}} </td>
+                <td> {{data.cliente}} </td>
+                <td class="depositos"> {{data.cantidadEntrada}} </td>
+                <td class="retiros"> {{data.cantidadSalida}} </td>
+                <td> {{data.precio | currency}} </td>
+                <td> {{data.existenciasTotales}} </td>
+        
+        </tr>
+        
+        </table>
+        
+        </div>
+    
+      
+    </div>
+    <div *ngIf="activeTab === 'tabla2'">
+      <div id="scrollreport">
+        <table>
+        <tr>
+            <th class="sticky">TIPODOC</th>
+            <th class="sticky">FECHA</th>
+            <th class="sticky">FOLIO</th>
+            <th class="sticky">CANTIDAD</th>
+            <th class="sticky">CODIGO</th>
+            <th class="sticky">CONCEPTO</th>
+            <th class="sticky">IMPORTE</th>
+            <th class="sticky">TOTAL</th>
+            <th class="sticky retiros">ABONO</th>
+            <th class="sticky">SALDO TOTAL</th>
+        </tr>
+        <tr *ngFor="let data of clienteReporte">
+                <td>{{data.tipoDoc}} </td>
+                <td>{{data.fecha}} </td>
+                <td>{{data.folio}} </td>
+                <td>{{data.cantidad}} </td>
+                <td>{{data.codigo}} </td>
+                <td>{{data.concepto}} </td>
+                <td>{{data.importe | currency}} </td>
+                <td class="depositos">{{data.total | currency}} </td>
+                <td class="retiros">{{data.abono | currency}} </td>
+                <td class="total">{{data.saldoFinal | currency}} </td>
+        </tr>
+        
+        </table>
+        </div>
+        
+     
+    </div>
+  </div>

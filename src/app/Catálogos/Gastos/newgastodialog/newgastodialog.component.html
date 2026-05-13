@@ -1,0 +1,23 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>NUEVO GASTO</h1>
+
+
+    <mat-form-field>
+        <mat-label>CÓDIGO <span class="obligatoryfield">*</span></mat-label>
+        <input matInput [(ngModel)]="codigo">
+    </mat-form-field>
+
+
+    
+    <mat-form-field>
+        <mat-label>DESCRIPCIÓN</mat-label>
+        <input matInput [(ngModel)]="nombre">
+    </mat-form-field>
+
+<p class="obligatoryfield">* Campos Obligatorios</p>
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="addGasto()">GUARDAR</button>
+    <button mat-raised-button (click)="close()">CANCELAR</button>
+</div>
+</div>

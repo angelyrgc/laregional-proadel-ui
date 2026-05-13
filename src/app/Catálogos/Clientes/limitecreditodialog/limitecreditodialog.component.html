@@ -1,0 +1,24 @@
+<h1 mat-dialog-title>Límite de Crédito</h1>
+
+<mat-form-field appearance="fill">
+  
+  <mat-select [(ngModel)]="codigo">
+    <mat-option *ngFor="let cliente of clientes" [value]="cliente.codigo" >
+      {{cliente.codigo}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+  <div mat-dialog-content>
+    <mat-form-field>
+        <mat-label>Límite de Crédito</mat-label>
+        <input matInput [(ngModel)]="limite">
+    </mat-form-field>
+</div>
+
+
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="modifyLimite()">Modificar</button>
+    <button mat-raised-button (click)="close()">Cancelar</button>
+</div>

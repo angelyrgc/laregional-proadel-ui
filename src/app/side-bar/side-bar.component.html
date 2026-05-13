@@ -1,0 +1,55 @@
+
+<div class="sidebar">
+  <ul class="sidebar-options">
+    <div class="logo-initial"><img class="logo" src="./assets/images/ICONO BONITO.png" alt=""></div>
+    <li  *ngFor="let title of titles; let i = index" 
+        [matTooltip]="titles[i]"
+        matTooltipPosition="right"
+        [routerLink]="['/' + routes[i]]" 
+        routerLinkActive="active" 
+        [routerLinkActiveOptions]="{exact: true}" 
+        (click)="setActiveOption(i)">
+      <i class="{{icons[i]}}" aria-hidden="true"></i>
+      <div *ngIf="isActiveOption(i)" class="active-indicator"></div>
+    </li>
+  </ul>
+  
+  
+  <div class="sidebar-details"  >
+    <div class="sidebar-details-title">
+      {{ titles[activeOptionIndex] }}
+    </div>
+    <ul class="sidebar-details-options">
+
+        <a *ngFor="let option of options[activeOptionIndex]; let j = index" 
+      [routerLink]="['/', routes[activeOptionIndex][j]]" 
+      (click)="toggleSubOption(option)">
+    
+        <li [ngStyle]="getOptionStyle(option)">
+        <i class="{{subIcons[activeOptionIndex][j]}} icon" aria-hidden="true"></i>
+        
+          {{option}}
+      </li>
+     
+      <ul class="sidebar-details-suboptions" *ngIf="isActiveSubOption(option)">
+        <li *ngFor="let subOption of subOptions[activeOptionIndex][option];  let k = index">
+          <a [routerLink]="['/', subRoutes[activeOptionIndex][option][k]]">
+          {{ subOption }}
+        </a></li>
+      </ul>
+    </a>
+
+
+    <!--  <li *ngFor="let option of options[activeOptionIndex]; let j = index" (click)="toggleSubOption(option)">
+       {{ option }}
+        <ul class="sidebar-details-suboptions" *ngIf="isActiveSubOption(option)">
+          <li *ngFor="let subOption of subOptions[activeOptionIndex][option]">
+            {{ subOption }}
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  
+</div>-->

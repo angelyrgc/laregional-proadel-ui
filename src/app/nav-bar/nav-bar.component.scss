@@ -1,0 +1,35 @@
+
+
+nav {
+    height: 100%;
+    color: white;
+    padding: 0px;
+}
+
+.side-nav-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+
+
+.navbar {
+    background-color: rgba(81,117,148);
+    color: white;
+}
+
+a, button{
+    color: white;
+}
+
+.logo-img {
+    width: 8rem;
+    margin-left: 25px;
+}
+
+.logo-text {
+    width: 8rem;
+}

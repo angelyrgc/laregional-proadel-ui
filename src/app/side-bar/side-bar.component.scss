@@ -1,0 +1,136 @@
+
+@use '/src/styles/variables.scss' as *;
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 75px;
+  background-color:  $azul-proadel-original;
+  color: #fff;
+  overflow: auto;
+ 
+}
+
+.icon {
+ padding: 5px;
+ width: 40px;
+ 
+}
+
+
+.logo {
+  width: 2.5rem;
+  background-color: $blanco-proadel;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+li {
+  text-align: center;
+}
+
+a {
+  color: white;
+  font-style: normal;
+  text-decoration: none;
+}
+
+.sidebar-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-options li {
+  padding: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.sidebar-options li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  margin-left: 15px;
+  margin-right: 15px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-radius: 5px;
+ 
+}
+
+.logo-initial {
+  text-align: center;
+  padding: 10px;
+}
+
+.sidebar-options .active-indicator {
+  background-color: rgba(255, 255, 255, 0.1);
+ /* padding-top: 10px;
+  padding-bottom: 10px;
+  border-radius: 5px;*/
+}
+
+.sidebar-details {
+  position: fixed;
+  left: 75px;
+  top: 0;
+  height: 100vh;
+  width: 275px;
+  background-color:$azul-proadel-medio;
+  color: $blanco-proadel;
+  overflow: auto;
+  padding: 15px;
+  box-shadow: -1px 0px 5px rgba(0, 0, 0, 0.1);
+
+}
+
+.sidebar-details-title {
+  font-size: 1.5em;
+  margin-bottom: 15px;
+  margin-top: 0.2rem;
+}
+
+.sidebar-details-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-details-options li {
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+
+.sidebar-details-options li:hover {
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-details-suboptions {
+  list-style: none;
+  padding-left: 30px;
+}
+
+.sidebar-details-suboptions li {
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+
+.sidebar-details-suboptions li:hover {
+  padding: 5px 0;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  padding-left: 5px;
+}
+
+::ng-deep .mat-tooltip {
+  background-color: blue; /* color de fondo */
+  color: white; /* color del texto */
+}

@@ -1,0 +1,31 @@
+
+
+<div class="row">
+        <input class="column border"  (change)="getImporte()" [(ngModel)]="cantidad" (input)="onImporteChange()">
+        <select class="dropdownlist column border" [(ngModel)]="selectedCodigo.id" (change)="onSelected($event.target)">
+                    <option value="{{producto.id}}" *ngFor="let producto of codigos" (change)="changeCodigo()">
+                        {{producto.codigo}}
+                    </option>
+                </select>
+                <div class="column border concept" (change)="changeCodigo()" *ngFor="let codigo of descripcion">{{codigo.descripcion}}</div>
+                <div class="column border currency">
+                    <input type="text" class="column precio" (change)="changeTotal()" placeholder="$0.00"  [(ngModel)]="curr"  (input)="formatAmount($event)" value="{{price}}">
+                  <!--  <input class="column precio" (change)="changeTotal()" [(ngModel)]="precio" type="number" value="{{x}}">-->
+                </div>
+                
+                <div class="column border" readonly="readonly" type="number" >{{(precio * cantidad) | currency}}</div>
+              
+</div>
+
+
+
+
+
+
+
+
+        
+
+        
+
+

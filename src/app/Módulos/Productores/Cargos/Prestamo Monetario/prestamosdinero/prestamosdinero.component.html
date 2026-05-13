@@ -1,0 +1,91 @@
+<app-loading *ngIf="isLoading"></app-loading>
+            
+<div class="form-area">
+    <h1 class="module-title">PRÉSTAMO MONETARIO</h1>
+    <div class="btn-area">
+        <span>
+            <button class="note-btn" (click)="reload()">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                NUEVO
+            </button>
+        </span>
+        <button class="note-btn" (click)="lastFolio()">
+            <i class="fa-solid fa-floppy-disk"></i>
+            AFECTAR
+        </button>
+        <span>
+          <button class="note-btn" (click)="searchOpen()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            BUSCAR</button>
+        </span>
+        <span>
+            <button  class="note-btn" (click)="print()">
+                <i class="fa-solid fa-print"></i>
+                IMPRIMIR
+            </button>
+        </span>
+        <span>
+            <button class="note-btn last" [routerLink]="['/movimientosprestamodinero']">
+                <i class="fa-solid fa-table"></i>
+                MOVIMIENTOS
+            </button>
+        </span>
+        
+    </div>
+    <br>
+
+<div class="grid-container">
+    <div class="item1 border header">FOLIO</div>
+    <div class="item2 border">{{folio}}</div>
+    <div class="item1 border header space-btwn">FECHA</div>
+    <div class="item2 border space-btwn">{{today | date: "dd/MM/yyyy"}}</div>
+    <div class="space"></div>
+    <div class="border header data">CÓDIGO</div>
+    <div class="border header data">CLIENTE</div>
+    <div class="border header data">SALDO ACTUAL</div>
+    <div class="border header data">SALDO CON ABONO APLICADO</div>
+    <select [(ngModel)]="cliente" class="border data space-btwn"(change)="onSelectedCliente($event.target)">
+        <option value="{{cliente.id}}" *ngFor="let cliente of clientes">
+            {{cliente.codigo}}
+        </option>
+    </select>
+
+    <div class="border data space-btwn" *ngFor="let cliente of nombreCliente">
+        {{cliente.nombre}}
+    </div>
+    <div class="border data space-btwn" *ngFor="let cliente of nombreCliente">
+        {{cliente.saldoActual | currency}}
+    </div>
+    <div class="border data space-btwn" *ngFor="let cliente of nombreCliente">
+        {{cliente.saldoActual + montoAbono | currency}}
+    </div>
+    <div class="space"></div>
+    <div class="space header border">FORMA DE PAGO</div>
+    <select name="" id="" class="space border space-btwn" [(ngModel)]="formaPago">
+        <option value="0"></option>
+        <option value="EFECTIVO">EFECTIVO</option>
+        <option value="CHEQUE">CHEQUE</option>
+        <option value="SPEI">SPEI</option>
+    </select>
+    <div class="space"></div>
+    <div class="space header border">MONTO</div>
+  <!--  <input type="text" class="space border space-btwn" [(ngModel)]="montoAbono">-->
+    <input type="text" class="space border space-btwn" placeholder="$0.00" (input)="formatAmount($event)">
+    <div class="space"></div>
+    <div class="space header border">BANCO</div>
+    <select class="space border space-btwn" [(ngModel)]="banco" (change)="onSelectedBanco($event.target)">
+        <option value="{{banco.id}}" *ngFor="let banco of bancos">
+            {{banco.codigo}}
+        </option>
+    </select>
+    <div class="space"></div>
+    <div class="space header border">CONCEPTO DIVERSO</div>
+    <select class="dropdownlist space border" [(ngModel)]="conceptoDiverso">
+        <option value="{{producto.codigo}}" *ngFor="let producto of codigos">
+            {{producto.codigo}}
+        </option>
+    </select>
+   
+
+</div>
+    

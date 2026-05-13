@@ -1,0 +1,28 @@
+<html translate="no">
+<body id="body">
+  
+    
+    <div class="container-fluid g-8">
+  
+    <main>
+      <div *ngIf="showComponent"><app-side-bar class="black-border noprint" ></app-side-bar></div>
+      
+      <div class="display-area p-3 yesprint">
+
+          <router-outlet class="yesprint"></router-outlet>
+          
+        
+      </div>
+    </main>
+  </div>
+
+ 
+
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,19 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h1 mat-dialog-title>ELIMINAR GASTO</h1>
+
+<mat-form-field appearance="fill">
+  
+  <mat-select [(ngModel)]="codigo">
+    <mat-option *ngFor="let gasto of gastos" [value]="gasto.codigo" >
+      {{gasto.codigo}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+    
+ 
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="deleteGasto()">ELIMINAR</button>
+    <button mat-raised-button (click)="close()">CANCELAR</button>
+</div>
+</div>

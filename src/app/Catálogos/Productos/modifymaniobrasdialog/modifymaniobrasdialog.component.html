@@ -1,0 +1,42 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<h1 mat-dialog-title>Límite de Crédito</h1>
+
+
+
+
+  <div class="card">
+
+  <mat-select [(ngModel)]="codigo">
+    <mat-option *ngFor="let producto of productos" [value]="producto.codigo" >
+      {{producto.codigo}}
+    </mat-option>
+  </mat-select>
+
+
+
+ 
+    <mat-form-field>
+        <mat-label>Precio de Carga</mat-label>
+        <input matInput [(ngModel)]="precioCarga">
+    </mat-form-field>
+
+
+
+    <mat-form-field>
+        <mat-label>Precio de Descarga</mat-label>
+        <input matInput [(ngModel)]="precioDescarga">
+    </mat-form-field>
+
+
+
+    <mat-form-field>
+        <mat-label>Precio de Carga y Descarga</mat-label>
+        <input matInput [(ngModel)]="precioCargaDescarga">
+    </mat-form-field>
+
+
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="modifyPrecios()">Modificar</button>
+    <button mat-raised-button (click)="close()">Cancelar</button>
+</div>
+</div>

@@ -1,0 +1,25 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h2 mat-dialog-title>MODIFICAR PRECIO</h2>
+
+<mat-form-field appearance="fill">
+  <mat-select [(ngModel)]="codigo">
+    <mat-option *ngFor="let producto of productos" [value]="producto.codigo" >
+      {{producto.codigo}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+  
+    <mat-form-field>
+        <mat-label>PRECIO<span class="obligatoryfield">*</span></mat-label>
+        <input matInput [(ngModel)]="precio">
+    </mat-form-field>
+
+
+
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="modifyPrecio()">MODIFICAR</button>
+    <button mat-raised-button (click)="close()">CANCELAR</button>
+</div>
+
+</div>

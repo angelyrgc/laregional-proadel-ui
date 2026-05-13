@@ -1,0 +1,30 @@
+<h1 mat-dialog-title>Datos Adicionales</h1> 
+
+    <h4>Chofer</h4>
+    <mat-form-field appearance="fill">
+        <mat-label>Chofer</mat-label>
+        <mat-select [(ngModel)]="nombreChofer">
+          <mat-option *ngFor="let chofer of choferes" [value]="chofer.viewValue" >
+            {{chofer.viewValue}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <h4>Tipo de maniobra</h4>
+      <mat-form-field appearance="fill">
+        
+        <mat-label>Tipo de maniobra</mat-label>
+        <mat-select [(ngModel)]="tipoManiobra">
+          <mat-option *ngFor="let maniobra of maniobras" [value]="maniobra.nombre" >
+            {{maniobra.nombre}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      
+
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="save()">Guardar</button>
+    
+</div>
+

@@ -1,0 +1,95 @@
+.image {
+    
+  background-repeat: no-repeat;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+@media print {
+  @page { margin: 0cm; }
+  body { margin-left: 2cm;
+  margin-right: 2cm;
+  margin-bottom: 15cm;
+  margin-top: 2cm;
+  page-break-after: auto;
+}
+
+}
+
+.header {
+  float: left;
+  width: 33%;
+}
+
+.left {
+  height: 15%;
+}
+
+.generalData {
+  float: left;
+  width: 15%;
+ 
+}
+
+.descripcion {
+  float: left;
+  width: 70%;
+  height: 2%;
+  
+}
+
+.importe {
+  float: left;
+  width: 30%;
+  
+}
+
+.space {
+  height: 1%;
+}
+
+.rows {
+  height: 3%
+}
+
+
+
+.container {
+  height: 24%
+}
+
+
+.top {
+  margin-top: 10px;
+}
+
+.top-1 {
+  margin-top: 30px;
+}
+.datos {
+  width: 25%;
+}
+
+.total {
+  width: 75%;
+}
+
+.half {
+  width: 50%;
+}
+
+h6 {
+  margin-bottom: 2px;
+  padding-right: 0px;
+}
+
+
+table {
+  
+  width: 100%;
+}
+
+td {
+height: 20px;
+}

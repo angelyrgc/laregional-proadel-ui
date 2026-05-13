@@ -1,0 +1,45 @@
+<app-loading *ngIf="isLoading"></app-loading>
+            
+    <div class="form-area">
+        <h1 class="module-title">BUSQUÉDA DE {{modulo}}</h1>
+        <div class="btn-area">
+            <span>
+                <button class="note-btn" (click)="volver()">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    VOLVER
+                </button>
+            </span>
+            <button class="note-btn last" (click)="openDeleteDialog()">
+                <i class="fa-solid fa-floppy-disk"></i>
+                ELIMINAR
+            </button>
+        </div>
+        <br>
+
+        <div class="grid-container">
+            <div class="item1 border header">FOLIO</div>
+            <div class="item2 border">{{folio}}</div>
+            <div class="item1 border header space-btwn">FECHA</div>
+            <div class="item2 border space-btwn">{{fecha}}</div>
+            <div class="space"></div>
+            <div class="border header space">{{person}}</div>
+            <div class="space border space-btwn">{{codigo}}</div>
+            <div class="space"></div>
+            <div class="space header border">FORMA DE PAGO</div>
+            <div class="space border space-btwn">{{formaPago}}</div>
+            <div class="space"></div>
+            <div class="space header border">MONTO</div>
+            <div class="space border space-btwn">{{montoAbono | currency}}</div>
+            <div class="space"></div>
+            <div class="space header border">BANCO</div>
+            <div class="space border space-btwn">{{banco}}</div>
+            <div class="space"></div>
+            <div class="space header border">CONCEPTO DIVERSO</div>
+            <div class="space border space-btwn">{{conceptoDiverso}}</div>
+            <div class="space header border">ESTADO</div>
+            <div class="space border space-btwn">{{estado}}</div>
+        
+        </div>
+
+ 
+

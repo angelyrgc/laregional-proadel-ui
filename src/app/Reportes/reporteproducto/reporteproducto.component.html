@@ -1,0 +1,96 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<h1 class="module-title">REPORTE DE PRODUCTOS</h1>
+<div>
+    
+    <span><button class="note-btn first" (click)="exportExcel()"><i class="fa-solid fa-file-excel"></i>EXPORTAR EXCEL</button></span>
+    <span><button class="note-btn" (click)="exportPDF()"><i class="fa-solid fa-file-pdf"></i>EXPORTAR PDF</button></span>
+</div>
+<br>
+<br>
+
+
+<table>
+    <tbody>
+        <tr>
+            <th class="initial">PRODUCTO</th>
+            <th class="initial">FECHA INICIAL</th>
+            <th class="initial">FECHA FINAL</th>
+            <th class="initial" rowspan="2"><button class="btn-report" (click)="filters()">GENERAR REPORTE</button></th>
+        </tr>
+        <tr>
+            <td class="initial">
+                <select class="dropdownlist border" [(ngModel)]="codigo" (change)="getSaldos()">
+                    <option value="{{codigo.codigo}}" *ngFor="let codigo of codigos">
+                        {{codigo.codigo}}
+                    </option>
+                </select>
+            </td>
+            <td class="initial">
+                <input type="date" id="birthday" name="birthday" placeholder="dd-mm-yyyy" [(ngModel)]="fechaInicial">
+            </td>
+
+            <td class="initial">
+                <input type="date" id="birthday" name="birthday" placeholder="dd-mm-yyyy" [(ngModel)]="fechaFinal">
+            </td>
+        </tr>
+        
+
+    </tbody>
+</table>
+
+<br>
+<table id="excel-table-export">
+<table id="excel-table" class="border">
+     
+<tr>
+    <th colspan="5">PRODUCTO</th>
+    <th colspan="6">{{producto}}</th>
+</tr>
+<tr>
+    <th colspan="5">PERIODO DEL</th>
+    <th colspan="1"> DEL</th>
+    <th colspan="2">{{fechaInicial | date: 'dd/MM/yyyy'}}</th>
+    <th colspan="1">AL</th>
+    <th colspan="2">{{fechaFinal | date: 'dd/MM/yyyy' }}</th>
+</tr>
+<tr>
+    <th colspan="5">INVENTARIO INICIAL</th>
+    <th colspan="6">{{saldoInicial}}</th>
+</tr>
+<tr>
+    <th colspan="5">EXISTENCIAS TOTALES</th>
+    <th colspan="6">{{saldoActual}}</th>
+</tr>
+</table>
+
+
+<br>
+<div id="scrollreport">
+<table>
+<tr>
+    <th class="sticky"> TIPODOC </th>
+    <th class="sticky"> FECHA </th>
+    <th class="sticky"> FOLIO </th>
+    <th class="sticky"> CLIENTE/PROVEEDOR </th>
+    <th class="sticky"> CANTIDAD ENTRADA </th>
+    <th class="sticky retiros"> CANTIDAD SALIDA </th>
+    <th class="sticky"> PRECIO </th>
+    <th class="sticky"> EXISTENCIAS TOTALES </th>
+
+</tr>
+<tr *ngFor="let data of productoReporte">
+        <td> {{data.tipoDoc}} </td>
+        <td> {{data.fecha}} </td>
+        <td> {{data.folio}} </td>
+        <td> {{data.cliente}} </td>
+        <td class="depositos"> {{data.cantidadEntrada}} </td>
+        <td class="retiros"> {{data.cantidadSalida}} </td>
+        <td> {{data.precio | currency}} </td>
+        <td> {{data.existenciasTotales}} </td>
+
+</tr>
+
+</table>
+
+</div>
+</table>

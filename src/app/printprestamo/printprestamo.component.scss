@@ -1,0 +1,45 @@
+@media print {
+    @page { margin: 0cm; }
+    body { margin-left: 0cm;
+    margin-right: 2cm;
+    margin-bottom: 15cm;}
+  
+  }
+
+.image {
+    
+    background-repeat: no-repeat;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+  }
+
+
+table {
+    width: 100%;
+}
+
+thead, tbody, tfoot, tr, td, th {
+    border-color:#dee2e6;
+    border-style: solid;
+    border-width: 0.5px;
+}
+
+.headers {
+    width: 15%;
+}
+
+.signature {
+    width: 50%;
+    height: 45px;
+    padding-top: 35px;
+}
+
+h6 {
+    margin-bottom: 2px;
+    padding-right: 0px;
+  }
+
+.company {
+    border: none;
+}

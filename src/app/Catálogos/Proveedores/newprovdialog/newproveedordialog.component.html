@@ -1,0 +1,44 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="card">
+<h2 mat-dialog-title>NUEVO PROVEEDOR</h2>
+
+ 
+    <mat-form-field>
+        <mat-label>CÓDIGO <span class="obligatoryfield">*</span></mat-label>
+        <input matInput [(ngModel)]="codigo">
+    </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label>NOMBRE</mat-label>
+        <input matInput [(ngModel)]="nombre">
+    </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label>DIRECCIÓN</mat-label>
+        <input matInput [(ngModel)]="direccion">
+    </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label>TELÉFONO</mat-label>
+        <input matInput [(ngModel)]="telefono">
+    </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label>CIUDAD</mat-label>
+        <input matInput [(ngModel)]="ciudad">
+    </mat-form-field>
+ 
+
+<p class="obligatoryfield">* Campos Obligatorios</p>
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="addProveedor()">Guardar</button>
+    <button mat-raised-button (click)="close()">Cancelar</button>
+</div>

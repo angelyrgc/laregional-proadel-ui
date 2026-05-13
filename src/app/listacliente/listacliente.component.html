@@ -1,0 +1,19 @@
+<div class="row">
+    <div class="column border header">
+        <strong>CLIENTE</strong>
+    </div>
+    <select class="dropdownlist column border" [(ngModel)]="selectedCodigo.id" (change)="onSelected($event.target)">
+                <option value="{{cliente.id}}" *ngFor="let cliente of clientes">
+                    {{cliente.codigo}}
+                </option>
+    </select>
+    
+    <div class="column border client-concept" *ngFor="let cliente of nombreCliente">
+        {{cliente.nombre}}
+    </div>
+    <div class="column border client-concept" *ngFor="let cliente of nombreCliente">
+        {{cliente.saldoActual | currency}}
+    </div>
+
+
+</div>

@@ -1,0 +1,107 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="form-area">
+    <h1 class="module-title">BUSCAR BOLETA DE ENTRADA</h1>
+    <div class="btn-area">
+        <span>
+            <button class="note-btn" [routerLink]="['/eboleta']">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                VOLVER
+            </button>
+        </span>
+    
+        <span>
+            <button class="note-btn last" (click)="openDeleteDialog()">
+                <i class="fa-solid fa-table"></i>
+                ELIMINAR
+            </button>
+        </span>
+
+
+        
+    </div>
+
+
+    <br>
+    <div>
+            <div class="row">
+                <div class="column border"><strong>FOLIO</strong></div>
+                <div class="column border">{{folio}}</div>
+            </div>
+            <div class="row"><div class="column border"><strong>FECHA</strong></div>
+            <div class="column border" *ngFor="let item of boletaData">{{item.fecha}}</div>
+            </div>
+            <div class="row">
+            <div class="column border" ><strong>Proveedor</strong></div>
+            <div class="column border"*ngFor="let item of boletaData">{{item.proveedor}}</div>
+            </div>
+                <div class="row">
+                    <div class="column border"><strong>Estado de Boleta</strong></div>
+                    <div class="column border" *ngFor="let item of boletaData">{{item.estado}}</div>
+                
+                </div>
+            <br>
+
+    </div>
+    
+</div>
+<div class="table-form">
+
+
+    <!--TABLA DE REGISTRO DE INVENTARIO-->
+    <div class="row">
+    <div class="column border">FOLIO DE COMPRA</div>
+    <div class="column border">CANTIDAD</div>
+    <div class="column border">CÓDIGO</div>
+    <div class="column border">CONCEPTO</div>
+    <div class="column border">PRECIO</div>
+    <div class="column border">IMPORTE</div>
+    </div>
+
+    <!--REGISTRO EN INVENTARIO-->
+    <div class="row">
+        <div class="column border"*ngFor="let item of boletaData">{{item.folioDeCompra}}</div>
+        <div class="column border" *ngFor="let item of boletaData">{{item.cantidad}}</div>
+        <div class="column border" *ngFor="let item of boletaData">{{item.codigo}}</div>
+            <td class="column border" *ngFor="let item of boletaData" >{{item.concepto}}</td>
+        <div class="column border" *ngFor="let item of boletaData">{{item.precio | currency}}</div>
+        <div class="column border" *ngFor="let item of boletaData">{{item.total | currency}}</div>
+    </div>
+
+    <br>
+
+    <!--TABLA DE REGISTRO DE TRANSPORTE-->
+    <div class="row">
+        <div class="column border">LÍNEA TRANSPORTISTA</div>
+        <div class="column border">NOMBRE DEL CHOFER</div>
+        <div class="column border">TÉLEFONO</div>
+        <div class="column border">PLACAS</div>
+        <div class="column border">MODELO Y COLOR</div>
+        <div class="column border">TARIFA</div>
+        <div class="column border">MONTO</div>
+        <div class="column border">DESCUENTO</div>
+        </div>
+    
+       <!--REGISTRO EN TRANSPORTE-->
+        <div class="row">
+
+        <div class="column border" *ngFor="let item of transporteData">{{item.lineaTransportista}}</div>
+         <div class="column border" *ngFor="let item of transporteData">{{item.chofer}}</div>
+         <div class="column border" *ngFor="let item of transporteData">{{item.telefono}}</div>
+         <div class="column border" *ngFor="let item of transporteData">{{item.placas}}</div>
+         <div class="column border" *ngFor="let item of transporteData">{{item.modelo}}</div>
+         <div class="column border" *ngFor="let item of transporteData">{{item.tarifa | currency}}</div>
+         <div class="column border" *ngFor="let item of transporteData">{{item.importe | currency}}</div>
+         <div class="column border" *ngFor="let item of transporteData">{{item.descuento | currency}}</div>
+        </div>
+        
+        <div class="row">
+            <div class="column border">TOTAL</div>
+            <div class="column border-bottom"></div>
+            <div class="column border-bottom"></div>
+            <div class="column border-bottom"></div>
+            <div class="column border-bottom"></div>
+            <div class="column border-bottom"></div>
+            <div class="column border-bottom"></div>
+
+            <div class="column border" *ngFor="let item of transporteData">{{item.total | currency}}</div>
+        </div>

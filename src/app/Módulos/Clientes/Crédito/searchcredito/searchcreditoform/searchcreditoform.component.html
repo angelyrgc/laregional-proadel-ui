@@ -1,0 +1,143 @@
+
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="form-area">
+    <h1 class="module-title">BÚSQUEDA DE NOTA DE {{modulo}}</h1>
+    <div class="btn-area">
+        <span>
+            <button class="note-btn" (click)="volver()">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                VOLVER
+            </button>
+        </span>
+        <button class="note-btn" (click)="openDeleteDialog()">
+            <i class="fa-solid fa-floppy-disk"></i>
+            ELIMINAR
+        </button>
+        <span>
+          <button class="note-btn last" (click)="openBultosDialog()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            RE-IMPRIMIR</button>
+        </span>
+      
+    </div>
+    <br>
+    <div class="row">
+                <div class="column border header">
+                    <strong>FOLIO</strong>
+                </div>
+                <div class="column border" >
+                    {{folio}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="column border header">
+                    <strong>FECHA</strong>
+                </div>
+                <input class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.fecha}}">
+                   
+            </div>
+
+            <div class="row" *ngIf="bancos">
+
+                <div class="column border header">
+                    <strong>FORMA DE PAGO</strong>
+                </div>
+                <input class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.formaDePago}}">
+
+            </div>
+
+
+            <div class="row" *ngIf="bancos">
+
+                <div class="column border header">
+                    <strong>BANCO</strong>
+                </div>
+                <input class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.banco}}">
+
+            </div>
+
+
+            <div class="row">
+                <div class="column border header">
+                    <strong >{{person}}</strong>
+                </div>
+                <input class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.cliente || row.proveedor}}">
+                
+            </div>
+            <div class="row">
+                <div class="column border header">
+                    <strong>ESTADO</strong>
+                </div>
+                <input type="text" class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.estado}}">
+            </div>
+            
+            <br>
+            <div>
+              <div class="row">
+                  <div class="column border header"><strong>CANTIDAD</strong></div>
+                  <div class="column border header"><strong>CÓDIGO</strong></div>
+                  <div class="column border header"><strong>CONCEPTO</strong></div>
+                  <div class="column border header"><strong>PRECIO</strong></div>
+                  <div class="column border header"><strong>IMPORTE</strong></div>
+                  
+                </div>
+                <div class="row">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.cantidad}}">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.codigo}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.concepto}}">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.precio | currency}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.importe | currency}}">
+                   
+                    
+                </div>
+
+                <div class="row">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row2" value="{{row.cantidad}}">
+                    <input  class=" column border" readonly="readonly" *ngFor="let row of row2" value="{{row.codigo}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row2" value="{{row.concepto}}">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row2" value="{{row.precio | currency}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row2" value="{{row.importe | currency}}">
+
+                </div>
+                <div class="row">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row3" value="{{row.cantidad}}">
+                    <input  class=" column border" readonly="readonly" *ngFor="let row of row3" value="{{row.codigo}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row3" value="{{row.concepto}}">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row3" value="{{row.precio | currency}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row3" value="{{row.importe | currency}}">
+                </div>
+                <div class="row">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row4" value="{{row.cantidad}}">
+                    <input  class=" column border" readonly="readonly" *ngFor="let row of row4" value="{{row.codigo}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row4" value="{{row.concepto}}">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row4" value="{{row.precio | currency}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row4" value="{{row.importe | currency}}">
+                </div>
+                <div class="row">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row5" value="{{row.cantidad}}">
+                    <input  class=" column border" readonly="readonly" *ngFor="let row of row5" value="{{row.codigo}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row5" value="{{row.concepto}}">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row5" value="{{row.precio | currency}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row5" value="{{row.importe | currency}}">
+
+                </div>
+                <div class="row">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row6" value="{{row.cantidad}}">
+                    <input  class=" column border" readonly="readonly" *ngFor="let row of row6" value="{{row.codigo}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row6" value="{{row.concepto}}">
+                    <input  class="column border" readonly="readonly" *ngFor="let row of row6" value="{{row.precio | currency}}">
+                    <input class="column border" readonly="readonly" *ngFor="let row of row6" value="{{row.importe | currency}}">
+                    
+                </div>
+                
+            <div class="row">
+                <div class="column border header"><strong>TOTAL</strong></div>
+                <div class="column border"> </div>
+                <div class="column border"> </div>
+                <div class="column border"> </div>
+                <input class="column border" readonly="readonly" *ngFor="let row of row1" value="{{row.total | currency}}">
+            </div>
+            </div>
+  
+</div>
+

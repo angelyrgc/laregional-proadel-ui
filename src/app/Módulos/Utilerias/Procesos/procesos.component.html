@@ -1,0 +1,121 @@
+<app-loading *ngIf="isLoading"></app-loading>
+<div class="table-form">
+    <h1 class="module-title">PROCESOS</h1>
+    <div class="btn-area">
+        <span>
+            <button class="note-btn" (click)="reload()">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                NUEVO
+            </button>
+        </span>
+        <button class="note-btn" (click)="lastFolio()">
+            <i class="fa-solid fa-floppy-disk"></i>
+            AFECTAR
+        </button>
+        <span>
+            <button class="note-btn last" [routerLink]="['/movimientosprocesos']">
+                <i class="fa-solid fa-table"></i>
+                MOVIMIENTOS
+            </button>
+        </span>
+        
+    </div>
+ 
+    <br>
+    <div>
+            <div class="row">
+                <div class="column border header"><strong>FOLIO</strong></div>
+                <div class="column border">{{folio}}</div>
+            </div>
+            <div class="row"><div class="column border header"><strong>FECHA</strong></div>
+            <div class="column border">{{today | date: "dd/MM/yyyy"}}</div>
+            </div>
+            <div class="row">
+                <div class="column border header"><strong>REFERENCIA <span class="obligatoryfield">*</span></strong></div>
+                <input class="column border" [(ngModel)]="conceptoDiverso"></div> 
+            <br>
+    
+    </div>
+    
+</div>
+<div class="table-form">
+
+
+    <!--TABLA DE REGISTRO-->
+    <div class="row">
+        <div class="column border header process">
+            SALIDAS
+        </div>
+        <div class="column border header process">
+            ENTRADAS
+        </div>
+    </div>
+    <div class="row">
+    <div class="column border header ">CANTIDAD</div>
+    <div class="column border header ">CÓDIGO</div>
+    <div class="column border header ">DESCRIPCIÓN</div>
+    <div class="column border header ">CANTIDAD</div>
+    <div class="column border header ">CÓDIGO</div>
+    <div class="column border header"  >DESCRIPCIÓN</div>
+    </div>
+
+    <!--FIRST ROW-->
+    <div class="row">
+        <input class="column border"  [(ngModel)]="c1" type="text">
+        <select class="dropdownlist column border" name="" id="" [(ngModel)]="pS1" (change)="onSelected(pS1,1)">
+                <option value="{{producto.id}}" *ngFor="let producto of codigos">
+                    {{producto.codigo}}
+                </option>
+            </select>
+            <td class="column border">{{descripciones.d1}}</td>
+
+            <input class="column border" [(ngModel)]="c2" type="text">
+            <select class="dropdownlist column border" name="" id="" [(ngModel)]="pS2" (change)="onSelected(pS2,2)">
+                    <option value="{{producto.id}}" *ngFor="let producto of codigos">
+                        {{producto.codigo}}
+                    </option>
+                </select>
+                <td class="column border">{{descripciones.d2}}</td>
+    </div>
+
+    <!--SECOND ROW-->
+    <div class="row">
+        <input class="column border" [(ngModel)]="c3" type="text">
+        <select class="dropdownlist column border" name="" id="" [(ngModel)]="pS3" (change)="onSelected(pS3,3)">
+                <option value="{{producto.id}}" *ngFor="let producto of codigos">
+                    {{producto.codigo}}
+                </option>
+            </select>
+            <td class="column border">{{descripciones.d3}}</td>
+
+            <input class="column border" [(ngModel)]="c4" type="text">
+            <select class="dropdownlist column border" name="" id="" [(ngModel)]="pS4" (change)="onSelected(pS4,4)">
+                    <option value="{{producto.id}}" *ngFor="let producto of codigos">
+                        {{producto.codigo}}
+                    </option>
+                </select>
+                <td class="column border">{{descripciones.d4}}</td>
+    </div>
+
+    <!--FIRST ROW-->
+    <div class="row">
+        <input class="column border" [(ngModel)]="c5" type="text">
+        <select class="dropdownlist column border" name="" id="" [(ngModel)]="pS5" (change)="onSelected(pS5,5)">
+                <option value="{{producto.id}}" *ngFor="let producto of codigos">
+                    {{producto.codigo}}
+                </option>
+            </select>
+            <td class="column border">{{descripciones.d5}}</td>
+
+            <input class="column border" [(ngModel)]="c6" type="text">
+            <select class="dropdownlist column border" name="" id="" [(ngModel)]="pS6" (change)="onSelected(pS6,6)">
+                    <option value="{{producto.id}}" *ngFor="let producto of codigos">
+                        {{producto.codigo}}
+                    </option>
+                </select>
+                <td class="column border">{{descripciones.d6}}</td>
+    </div>
+
+</div>
+
+

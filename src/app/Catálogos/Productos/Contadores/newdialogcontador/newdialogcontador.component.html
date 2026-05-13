@@ -1,0 +1,38 @@
+
+<app-loading *ngIf="isLoading"></app-loading>
+
+<div class="card">
+
+<h1 mat-dialog-title>PRODUCTOR NUEVO</h1>
+
+ 
+    <mat-form-field>
+        <mat-label class="lbl-form">NOMBRE<span class="obligatoryfield">*</span></mat-label>
+        <input matInput [(ngModel)]="nombre">
+    </mat-form-field>
+ 
+ 
+    
+    <mat-form-field>
+        <mat-label class="lbl-form">TELÉFONO</mat-label>
+        <input matInput [(ngModel)]="telefono">
+    </mat-form-field>
+ 
+    <mat-form-field>
+        <mat-label class="lbl-form" >CORREO ELÉCTRONICO</mat-label>
+        <input matInput [(ngModel)]="correo">
+       
+    </mat-form-field>
+ 
+
+ 
+ 
+
+ 
+
+<p class="obligatoryfield">* Campos Obligatorios</p>
+<div mat-dialog-actions>
+    <button mat-raised-button class="form-btn" (click)="addCliente()">GUARDAR</button>
+    <button mat-raised-button class="cancel-btn" (click)="close()">CANCELAR</button>
+ 
+</div>

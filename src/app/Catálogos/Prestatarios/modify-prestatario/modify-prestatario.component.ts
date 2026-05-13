@@ -1,0 +1,86 @@
+import { Component } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ClientEdit } from 'src/app/models/clientedit';
+import { ApiPrestatariosService } from 'src/app/services/api-prestatarios.service';
+
+@Component({
+    selector: 'app-modify-prestatario',
+    templateUrl: './modify-prestatario.component.html',
+    styleUrls: ['./modify-prestatario.component.scss'],
+    standalone: false
+})
+export class ModifyPrestatarioComponent {
+
+  public codigo!: string;
+  public nombre!: string;
+  public direccion!: string;
+  public telefono!: string;
+  public limite!: string;
+  isLoading!:boolean;
+  public clientes!: any;
+  public dataCliente!: any;
+
+  constructor(
+      public dialogRef : MatDialogRef<ModifyPrestatarioComponent>,
+      public apiCliente: ApiPrestatariosService,
+      public snackBar: MatSnackBar,
+      
+  ) {
+
+    this.getClientes();
+  }
+
+  getClientes() {
+    this.apiCliente.getPrestatarios().subscribe(response => {
+        this.clientes = response.data;
+        
+    })
+}
+
+getData() {
+    this.isLoading = true;
+    this.apiCliente.getPrestatarios().subscribe((desc: any)=> {
+
+          this.dataCliente = desc.data.filter((c: any) => c.codigo === this.codigo);
+          this.nombre = this.dataCliente[0].nombre
+          this.direccion = this.dataCliente[0].direccion
+          this.telefono = this.dataCliente[0].telefono
+
+          this.isLoading = false;
+          
+        })    
+}
+
+ 
+  close() {
+      this.dialogRef.close();
+  }
+
+  addCliente() {
+      this.isLoading = true;
+      const cliente: ClientEdit = {
+          Nombre: this.nombre,
+          Direccion: this.direccion,
+          Telefono: this.telefono,
+        
+
+      };
+
+      this.apiCliente.editClient(this.codigo, cliente).subscribe(response => {
+          if(response.exito === 1) {
+              this.dialogRef.close();
+              window.alert("Prestatario modificado")
+              this.isLoading = false;
+          }
+          else if (response.exito === 0) {
+              window.alert("Ocurrió un error, intentalo más tarde")
+              this.isLoading = false;
+              
+          }
+      })
+  
+
+  }
+
+}

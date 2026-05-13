@@ -1,0 +1,171 @@
+/* You can add global styles to this file, and also import other style files */
+
+@use './styles/variables.scss' as *;
+
+html, body { height: 100%; }
+body {
+ font-family: 'Assistant', sans-serif;  
+// font-size: 12px; 
+}
+
+
+
+// CATÁLOGOS 
+
+.catalogos {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  align-items: center;
+  
+}
+
+.module-title {
+    font-size: calc(1rem + 1vw);
+    text-align: left;
+    background-color: white;
+    color: $negro-proadel;
+    margin: 0 0 0 0!important;
+    font-family: 'Assistant', sans-serif!important;  
+    font-weight: bold!important;
+  }
+
+  .buttons {
+    display: flex;
+    align-items: center;
+  }
+
+  
+.btn {
+  margin-left: 10px;
+  color: $negro-proadel;
+  background-color: white;
+  border: 1px solid $gris-proadel;
+  padding: 5px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+//  box-shadow: 0px 2px 5px #9ca4a6;
+  font-size: calc(0.5rem + 0.4vw);
+ 
+}
+
+.btn-icon {
+  margin-right: 5px;
+  color: $verde-distintivo;
+  font-size: calc(0.4rem + 0.3vw);
+  align-items: center;
+}
+
+.acciones {
+  display: flex;
+//  justify-content: space-between;
+  padding-right: 10px;
+  align-items: center;
+
+}
+
+.filtros {
+  
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  padding-bottom: 20px;
+  align-items: center;
+  background-color: $gris-claro-proadel;
+  border-radius: 10px;
+}
+
+.tipo-filtro {
+  width: 50%;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+
+.upper {
+  text-transform: uppercase;
+}
+
+@media print {
+  
+}
+
+.saldoheader {
+  background: $gris-claro-proadel!important;
+  color: black;
+  font-weight: bolder;
+}
+
+.retiros {
+  color: red!important;
+}
+
+.depositos {
+  color: green!important;
+}
+
+.total {
+  font-weight: bold;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #fff;
+}
+
+#scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-y: scroll;
+  height: 70vh;
+}
+
+#scrollreport {
+  width: 100%;
+  max-width: 100%;
+  overflow-y: scroll;
+  height: 40vh;
+  border: 1px solid #ddd;
+  border-top: none;
+}
+
+#scrollreportdate {
+  width: 100%;
+  max-width: 100%;
+  overflow-y: scroll;
+  height: 55vh;
+}
+
+#scrollreportutilidad {
+  width: 100%;
+  max-width: 100%;
+  overflow-y: scroll;
+  height: 32vh;
+}
+
+.fila-seleccionada {
+  background-color: #ddd;
+  font-weight: bold;
+}
+
+#proadel-color {
+  background: black!important;
+}
+
+.obligatoryfield {
+  font-style: italic;
+  font-size: 10px;
+  color: red;
+ 
+}
+
+.dateEdit {
+  width: 100%;
+  text-align: center;
+  border: none;
+}
